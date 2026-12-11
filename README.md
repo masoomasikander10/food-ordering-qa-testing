@@ -1,2 +1,1 @@
-# food-ordering-qa-testing
-QA testing of a food ordering web app: manual testing, Selenium automation and JMeter load testing
+QA testing of a food ordering web app: manual testing, Postman API testing, Playwright and JMeter
