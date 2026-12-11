@@ -1,0 +1,219 @@
+{
+  "info": {
+    "_postman_id": "527fe0cd-8c62-4a73-bbcc-6531bfcdfc26",
+    "name": "FoodOrdering API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58927551",
+    "_collection_link": "https://go.postman.co/collection/58927551-527fe0cd-8c62-4a73-bbcc-6531bfcdfc26?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Login Valid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Token mila\", () => pm.expect(pm.response.json().token).to.be.a(\"string\"));\r\npm.test(\"Response time under 500ms\", () => pm.expect(pm.response.responseTime).to.be.below(500));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "   {\"email\":\"test@example.com\",\"password\":\"Test@1234\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Login Invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "   pm.test(\"Status 401\", () => pm.response.to.have.status(401));\r\n   pm.test(\"Error message mila\", () => pm.expect(pm.response.json().error).to.eql(\"Invalid email or password\"));\r\n   pm.test(\"Token nahi mila\", () => pm.expect(pm.response.json().token).to.be.undefined);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "   {\"email\":\"test@example.com\",\"password\":\"abc\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Order Valid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "   pm.test(\"Status 201\", () => pm.response.to.have.status(201));\r\n   pm.test(\"Order ID mila\", () => pm.expect(pm.response.json().orderId).to.be.a(\"string\"));\r\n   pm.test(\"Total 16 (8 x 2)\", () => pm.expect(pm.response.json().total).to.eql(16));\r\n   pm.test(\"Response time under 500ms\", () => pm.expect(pm.response.responseTime).to.be.below(500));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "   {\"name\":\"Ali Khan\",\"phone\":\"03001234567\",\"email\":\"ali@test.com\",\"address\":\"House 5 Khairpur\",\"items\":[{\"foodId\":1,\"qty\":2}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Order inValid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "   pm.test(\"Status 400\", () => pm.response.to.have.status(400));\r\n   pm.test(\"Validation failed\", () => pm.expect(pm.response.json().error).to.eql(\"Validation failed\"));\r\n   pm.test(\"Qty error mila\", () => pm.expect(pm.response.json().fields.items).to.eql(\"Qty must be 1-20\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "   {\"name\":\"Ali Khan\",\"phone\":\"03001234567\",\"email\":\"ali@test.com\",\"address\":\"House 5 Khairpur\",\"items\":[{\"foodId\":1,\"qty\":21}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Search Pizza",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time under 500ms\", () => pm.expect(pm.response.responseTime).to.be.below(500));\r\npm.test(\"Sirf Pizza mila\", () => pm.expect(pm.response.json().count).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/foods?q=pizza",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "foods"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "pizza"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
